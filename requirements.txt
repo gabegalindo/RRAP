@@ -1,0 +1,20 @@
+# requirements.txt
+
+# Web Framework & WebSockets
+Flask>=2.0.0
+Flask-SocketIO>=5.0.0
+python-dotenv>=0.19.0 # For loading .env file locally
+
+# WSGI Server & Async Mode for SocketIO (choose one worker type)
+gunicorn>=20.0.0
+eventlet>=0.30.0
+
+# Scheduler for background tasks
+APScheduler>=3.7.0
+
+# Database Connector (Azure SQL)
+pyodbc>=4.0.0
+
+# Web Scraping
+requests>=2.25.0
+beautifulsoup4>=4.9.0

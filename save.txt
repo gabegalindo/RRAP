@@ -1,0 +1,8 @@
+                    rank = team_results['Endurance'].get('rank')
+                    lastLap = team_results['Endurance'].get('lastLap')
+                    rank = rank + 1
+                    TeamBehindLast = query_latest_rank_lapTime(rank)
+                    rank = rank - 2
+                    TeamAheadLast = query_latest_rank_lapTime(rank)
+                    deltaAhead = calculate_time_delta_string(lastLap, TeamAheadLast)
+                    deltaBehind = calculate_time_delta_string(TeamBehindLast, lastLap)

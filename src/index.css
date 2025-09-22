@@ -1,0 +1,292 @@
+:root {
+  --primary-color: #252525;
+  --secondary-color: #414141;
+  --text-color: #ffff;
+  --stats-color: #e7e3e3;
+  --accent-color: #ff0000;
+  --accent2-color: #af0404;
+  --border-color: #888888;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--text-color);
+  /* background-image: url(./../public/luxa.org-opacity-changed-._backgroundarrows.jpg); */
+  background-color: var(--secondary-color);
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  height: 100vh;
+}
+
+.app-window {
+  /* overflow: hidden;  */
+  display: flex;
+  flex-direction: row;
+  padding: 1.25rem;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.war-room-content {
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  /* border: 2px solid var(--text-color); */
+  box-shadow: 0 0 10px var(--border-color);
+  border-radius: 1.25rem;
+  background-color: var(--primary-color);
+}
+
+/* Helper */
+.center-text {
+  text-align: center;
+}
+
+.stat-divide {
+  border-bottom: 1px solid var(--primary-color);
+}
+
+/* Nav Bar */
+/* For mobile */
+.nav-btn {
+  display: inline-block;
+  cursor: pointer;
+  padding: 5px;
+  padding-top: 20px;
+}
+
+.bar1,
+.bar2,
+.bar3 {
+  width: 35px;
+  height: 5px;
+  background-color: #ffff;
+  margin: 6px 0;
+  transition: 0.4s;
+}
+
+.change .bar1 {
+  transform: translate(0, 11px) rotate(-45deg);
+}
+
+.change .bar2 {
+  opacity: 0;
+}
+
+.change .bar3 {
+  transform: translate(0, -11px) rotate(45deg);
+}
+
+/* For Desktop */
+.navbar {
+  background-color: var(--primary-color);
+  border-radius: 1.25rem;
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 10px var(--border-color);
+  width: 10rem;
+  max-height: 20rem;
+  position: sticky;
+  top: 1.25rem;
+}
+
+.navbar-items {
+  margin-top: 0.8rem;
+  transition: background-color 0.2s;
+}
+
+.navbar-items p {
+  font-size: 1.1rem;
+  padding: 5px;
+}
+
+.navbar-item {
+  margin: 0.62rem 0;
+}
+
+.navbar-item:hover {
+  background-color: var(--secondary-color);
+  border-radius: 10px 0 0 10px;
+  cursor: pointer;
+}
+
+.selected {
+  border-right: 4px solid var(--accent-color);
+  background-color: var(--secondary-color);
+  border-radius: 10px 0 0 10px;
+}
+
+/* Car Selector */
+.car-input {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0.8rem;
+  margin-bottom: 0;
+  padding: 0.8rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-direction: row;
+  align-items: center;
+}
+
+.car-input h2,
+h4 {
+  margin: 0;
+}
+
+.car-input input {
+  width: 3rem;
+  border-radius: 30px;
+  padding: 0.62rem;
+  background-color: var(--text-color);
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+/* Individual Stats Section */
+.individual-stats {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0.8rem;
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--secondary-color);
+  border-radius: 0.62rem;
+}
+
+/* Select section for the stats section */
+.selected-team-info {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px dashed var(--primary-color);
+}
+
+.team-number {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.selected-team-info h2,
+h4,
+p {
+  margin: 0;
+}
+
+.team-names {
+  grid-column: 1 / span 2;
+  grid-row: 2;
+}
+
+.team-stats {
+  padding-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  color: var(--stats-color);
+}
+
+.stat {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 0.2rem 1rem;
+}
+
+.stat h4,
+p {
+  line-height: 1.56rem;
+  margin: 0;
+}
+
+/* Broad stats section */
+.broad-stats {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0.8rem;
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--secondary-color);
+  border-radius: 0.62rem;
+  width: fit-content;
+}
+
+.broad-stats h2 {
+  padding-bottom: 1rem;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px dashed var(--primary-color);
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: 100px 150px 40px; /* Adjust to fit your content */
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  color: var(--stats-color);
+}
+
+.leaderboard {
+  grid-column: 1 / span 2;
+  grid-row: 3;
+  margin: 0.8rem;
+  padding: 0.8rem;
+  background-color: var(--secondary-color);
+  border-radius: 0.62rem;
+}
+
+.events {
+  display: flex;
+  flex-direction: row;
+  gap: 1.5rem;
+  justify-content: center;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--primary-color);
+}
+
+.event {
+  font-size: 1.1rem;
+  cursor: pointer;
+  text-decoration: none;
+  text-decoration-color: red;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: all 0.3s ease-in;
+}
+
+.event:hover,
+.event-selected {
+  text-decoration: underline;
+  text-decoration-color: red;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.board {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.5rem;
+}
+
+.leaderboard-stat {
+  display: grid;
+  padding: 1rem 0;
+  width: 100%;
+  overflow-x: auto;
+  align-items: center;
+}
+
+.us {
+  background-color: var(--border-color);
+}
